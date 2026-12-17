@@ -95,7 +95,7 @@ String baspage(){
   page+= timeToStr(hour,minute);
   page += R"rawliteral(</div>
     <div class="w3-half w3-center">)rawliteral";
-    page +="<small>Free RAM: "+ String((100*getFreeRam()/getTotalRam()))+"%"+" Flash: "+String((100*getFreeFlash()/getTotalFlash()))+"% CPU: "+String(getCpuFrequency())+"</small>";
+    page +="<small>Free RAM: "+ String((100*getFreeRam()/getTotalRam()))+"%"+" Flash: "+String((100*getFreeFlash()/getTotalFlash()))+"% CPU: "+String(getCpuFrequency())+" Reset: "+String((int)esp_reset_reason())+"</small>";
     page += R"rawliteral(</div>
     <div class="w3-half w3-right-align">
       Etat Internet <span class="w3-circle  )rawliteral";
@@ -900,7 +900,7 @@ void handleWifi(AsyncWebServerRequest *request) {
     if (request->hasArg("refresh"))
     {
       // Scan reseau  
-        esp_task_wdt_init(30, true); //délai d'attente est désactivé pendant 20 sec. pour eviter le redemarrage de l'EP32
+        esp_task_wdt_init(300, true); //délai d'attente est désactivé pendant 20 sec. pour eviter le redemarrage de l'EP32
         esp_task_wdt_add(NULL);
       scanner_reseau();
          esp_task_wdt_reset();

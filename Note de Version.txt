@@ -1,3 +1,13 @@
+V1.6
+Correction des plantages : l'ESP32 restait figé (LED du bouton inactive) et il fallait le débrancher.
+- Ajout d'un chien de garde (watchdog) sur loop() : si loop() reste bloquée plus de 5 min (300 s),
+  l'ESP32 redémarre tout seul. Code : esp_task_wdt_init(300, true) + enableLoopWDT() à la fin de setup().
+- Le rafraîchissement de la liste Wi-Fi (page Wi-Fi) réglait le délai du chien de garde à 30 s
+  pour tout l'ESP32 : passé à 300 s pour garder le même délai partout.
+- Ajout en bas des pages de la cause du dernier démarrage (Reset: x) :
+  1 = mise sous tension, 3 = redémarrage demandé (bouton, page reboot), 4 = crash logiciel,
+  6 = blocage logiciel (chien de garde), 9 = chute de tension (alimentation).
+
 V1.5
 Ajout gestion DuckDNS pour la mise à jour de l'IP :
 - Quand il y a connexion au Wifi

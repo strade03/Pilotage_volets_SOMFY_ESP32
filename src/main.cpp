@@ -10,6 +10,7 @@
 #include "prgm.h"
 #include "SomfyRTS.h"
 #include "rs_duckdns.h"
+#include "esp_task_wdt.h"
 
 // Variables pour la logique de reconnexion automatique
 const unsigned long initial_retry_interval = 120000UL; // 2 minutes en millisecondes
@@ -127,6 +128,8 @@ void setup() {
     enable_initDuckDNSTask();
   }
 
+  esp_task_wdt_init(300, true); // Chien de garde : reboot si loop() est bloquée 5 min
+  enableLoopWDT();
   write_output_ln("End setup function");
 
 // // Si bug pour effacer tous les enregistrements des telecommandes.
